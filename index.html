@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NSC Tecnologia — Engenheiro de Dados & Especialista Protheus</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080e17;
+    --bg2: #0d1622;
+    --bg3: #111d2e;
+    --accent: #00c8ff;
+    --accent2: #00ffb2;
+    --accent3: #ff6b35;
+    --text: #e2eaf5;
+    --muted: #6b82a0;
+    --border: rgba(0,200,255,0.15);
+    --card: rgba(13,22,34,0.85);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── CANVAS BACKGROUND ── */
+  #bg-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+    opacity: 0.35;
+  }
+
+  section, nav, footer { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,14,23,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+  }
+
+  .hero-inner { max-width: 800px; }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,200,255,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,200,255,0.08);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 4rem; bottom: 4rem;
+    display: flex; gap: 3rem;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-lbl {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* ── SECTION BASE ── */
+  .section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  h2 span { color: var(--accent); }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── SERVICES ── */
+  #servicos { background: var(--bg2); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover { background: rgba(0,200,255,0.04); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.65rem;
+    background: rgba(0,200,255,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 2px;
+  }
+
+  /* ── EXPERIÊNCIA ── */
+  #experiencia { background: var(--bg); }
+
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    padding: 0 0 3.5rem 2.5rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .timeline-item.visible { opacity: 1; transform: none; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+  }
+
+  .timeline-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-role {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+
+  .timeline-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+
+  .timeline-list li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .timeline-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* ── SKILLS ── */
+  #habilidades { background: var(--bg3); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  .skill-group h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .pill {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .pill:hover {
+    background: rgba(0,200,255,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* ── SOBRE ── */
+  #sobre { background: var(--bg2); }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .sobre-text p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+  }
+
+  .sobre-text p strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .sobre-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .sobre-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .sobre-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .sobre-card .icon { font-size: 1.75rem; margin-bottom: 0.6rem; display: block; }
+
+  .sobre-card span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    display: block;
+    line-height: 1.4;
+  }
+
+  /* ── CONTATO ── */
+  #contato { background: var(--bg); }
+
+  .contato-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contato-info h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .contato-info p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .contact-item:hover { opacity: 0.75; }
+
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,200,255,0.08);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-text span {
+    display: block;
+    font-size: 0.72rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .contact-item-text strong {
+    font-size: 0.92rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .contato-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .field label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .field input, .field textarea, .field select {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--accent);
+  }
+
+  .field textarea { height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer p span { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 6rem; }
+    .hero-stats { position: static; margin-top: 3rem; gap: 2rem; }
+    .section { padding: 4rem 1.5rem; }
+    .sobre-grid, .contato-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NSC Tecnologia</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#habilidades">Skills</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner fade-in visible">
+    <div class="hero-tag">Disponível para novos projetos · CNPJ 63.700.216/0001-80</div>
+    <h1>NSC <span>Tecnologia</span></h1>
+    <p class="hero-sub">
+      Especialista em Dados, BI, Automação e Sistemas Protheus — resolvendo problemas complexos
+      com resiliência e visão técnica. ETL, Python, RPA, migração entre ERPs e sistemas legados,
+      Power BI e desenvolvimento ADVPL para empresas que precisam de resultados reais.
+    </p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn btn-primary">→ Falar sobre seu projeto</a>
+      <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">12+</span>
+      <span class="stat-lbl">Anos de<br/>experiência</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3</span>
+      <span class="stat-lbl">Empresas<br/>atendidas</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">∞</span>
+      <span class="stat-lbl">Dados<br/>processados</span>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="section">
+  <div class="sobre-grid">
+    <div class="sobre-text fade-in">
+      <div class="section-label">Sobre</div>
+      <h2>Dados que <span>geram valor</span></h2>
+      <p>
+        A <strong>NSC Tecnologia</strong> (Natan de Souza Costa Tecnologia em Dados) é uma empresa especializada
+        em soluções de dados, automação e sistemas ERP. Fundada por <strong>Natan Costa</strong>, com mais de
+        12 anos de experiência em tecnologia, atuando como engenheiro de dados, tech lead e especialista Protheus.
+      </p>
+      <p>
+        Nosso diferencial está em dois pilares: <strong>resiliência para encarar qualquer desafio</strong> e
+        a capacidade de <strong>resolver problemas complexos através da computação</strong>. Cada projeto é
+        encarado com profundidade técnica e comprometimento total com o resultado.
+      </p>
+      <p>
+        Formado em <strong>Ciência da Computação</strong> pela Universidade Paulista e pós-graduando em
+        <strong>Big Data & Machine Learning</strong> pela PUC Minas. Atendemos empresas de todo o Brasil
+        de forma remota — ágil, direto ao ponto e sem burocracia.
+      </p>
+    </div>
+    <div class="sobre-cards fade-in">
+      <div class="sobre-card">
+        <span class="icon">🏗️</span>
+        <span>Arquitetura de<br/>Data Warehouse</span>
+      </div>
+      <div class="sobre-card">
+        <span class="icon">🤖</span>
+        <span>RPA &<br/>Automação</span>
+      </div>
+      <div class="sobre-card">
+        <span class="icon">🐍</span>
+        <span>Python Web<br/>& Desktop</span>
+      </div>
+      <div class="sobre-card">
+        <span class="icon">🔧</span>
+        <span>Customização<br/>Protheus/ADVPL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="section">
+  <div class="section-label">Serviços</div>
+  <h2>O que posso <span>fazer pela sua empresa</span></h2>
+  <p class="section-desc">
+    Soluções sob medida para empresas que precisam de dados confiáveis, sistemas integrados
+    e inteligência de negócio para crescer.
+  </p>
+  <div class="services-grid fade-in">
+
+    <div class="service-card">
+      <span class="service-icon">🤖</span>
+      <h3>RPA & Automação de Processos</h3>
+      <p>Desenvolvimento de robôs de automação (RPA) e scripts Python para eliminar tarefas manuais repetitivas, reduzir erros operacionais e ganhar produtividade em processos de negócio.</p>
+      <div class="service-tags">
+        <span class="tag">Python</span>
+        <span class="tag">RPA</span>
+        <span class="tag">Automação</span>
+        <span class="tag">Scripts</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🐍</span>
+      <h3>Desenvolvimento Python</h3>
+      <p>Aplicações Web e Desktop com Python para automação, integração de sistemas, processamento de dados e ferramentas internas — desde o backend até interfaces funcionais.</p>
+      <div class="service-tags">
+        <span class="tag">Python Web</span>
+        <span class="tag">Python Desktop</span>
+        <span class="tag">APIs</span>
+        <span class="tag">Integração</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🔄</span>
+      <h3>Engenharia de Dados & ETL</h3>
+      <p>Criação e manutenção de pipelines de dados robustos, desde a extração até a carga final em Data Warehouse ou Lakehouse, garantindo qualidade e performance.</p>
+      <div class="service-tags">
+        <span class="tag">SSIS</span>
+        <span class="tag">Talend</span>
+        <span class="tag">Azure Data Factory</span>
+        <span class="tag">Apache Airflow</span>
+        <span class="tag">Databricks</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🗄️</span>
+      <h3>Data Warehouse & Modelagem</h3>
+      <p>Estruturação e implementação de Data Warehouses com modelagem dimensional (Star Schema e Snowflake), otimização de queries e automação de atualizações.</p>
+      <div class="service-tags">
+        <span class="tag">SQL Server</span>
+        <span class="tag">Oracle</span>
+        <span class="tag">Star Schema</span>
+        <span class="tag">Snowflake</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">📈</span>
+      <h3>Business Intelligence & Dashboards</h3>
+      <p>Desenvolvimento de painéis interativos e relatórios estratégicos que transformam dados operacionais em insights acionáveis para gestores e diretores.</p>
+      <div class="service-tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">TOTVS Smart Analytics</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🔧</span>
+      <h3>Análise & Customização Protheus</h3>
+      <p>Desenvolvimento de rotinas, funções e customizações em ADVPL no ERP Microsiga Protheus, integrações com outros sistemas e manutenção de ambientes Protheus.</p>
+      <div class="service-tags">
+        <span class="tag">ADVPL</span>
+        <span class="tag">Microsiga Protheus</span>
+        <span class="tag">TOTVS</span>
+        <span class="tag">Integrações ERP</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🏗️</span>
+      <h3>Migração de ERPs — Construção Civil</h3>
+      <p>Especialidade em migrações entre os principais ERPs do segmento: <strong>UAU (Globaltec)</strong>, <strong>SIENGE</strong>, <strong>Protheus</strong> e planilhas legadas. Consumo de APIs, DE-PARAs complexos, conversão de dados para o padrão do ERP final e automação de todo o fluxo — do sistema de origem ao destino.</p>
+      <div class="service-tags">
+        <span class="tag">UAU Globaltec</span>
+        <span class="tag">SIENGE</span>
+        <span class="tag">Protheus</span>
+        <span class="tag">APIs</span>
+        <span class="tag">DE-PARA</span>
+        <span class="tag">Planilhas Legadas</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">☁️</span>
+      <h3>Arquitetura Cloud & Lakehouse</h3>
+      <p>Implementação de arquiteturas modernas de dados na nuvem, integrando ingestão, processamento e análise para suportar analytics avançado e machine learning.</p>
+      <div class="service-tags">
+        <span class="tag">Azure</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">Lakehouse</span>
+        <span class="tag">Data Lake</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia" class="section">
+  <div class="section-label">Experiência</div>
+  <h2>Trajetória <span>profissional</span></h2>
+  <p class="section-desc">
+    Mais de 12 anos construindo soluções de dados em diferentes segmentos — varejo, indústria, call center e tecnologia.
+  </p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Nov 2025 — Presente</div>
+      <div class="timeline-role">Especialista em Dados</div>
+      <div class="timeline-company">Trinus · Goiânia, GO · Construção Civil</div>
+      <ul class="timeline-list">
+        <li>Liderança técnica em migrações de ERPs especializados do ramo da <strong>construção civil</strong>, integrando os principais sistemas do segmento: <strong>UAU (Globaltec)</strong>, <strong>SIENGE</strong>, <strong>Protheus (TOTVS)</strong> e origens em planilhas.</li>
+        <li>Consumo das <strong>APIs do UAU e SIENGE</strong> para extração, autenticação e integração de dados entre os sistemas de origem e destino.</li>
+        <li>Desenvolvimento de <strong>automações completas</strong> em Python para orquestrar o fluxo de dados ponta a ponta, reduzindo intervenção manual e garantindo rastreabilidade.</li>
+        <li>Execução de <strong>DE-PARAs complexos</strong> — mapeamento e conversão de entidades, empreendimentos, clientes, contratos e estruturas financeiras entre os diferentes modelos de dados dos ERPs.</li>
+        <li>Conversão e adequação de dados para os <strong>padrões e regras dos ERPs finais</strong>, incluindo validações, enriquecimento de registros e tratamento de inconsistências de origem.</li>
+        <li>Migração de dados a partir de <strong>planilhas legadas</strong>, estruturando e normalizando informações históricas para os padrões exigidos pelos ERPs de destino.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Fev 2021 — Jun 2023 · 2 anos 5 meses</div>
+      <div class="timeline-role">Data Engineer & Tech Lead</div>
+      <div class="timeline-company">Senior Globaltec S/A · Goiânia, GO</div>
+      <ul class="timeline-list">
+        <li>Liderança técnica do time de Engenharia de Dados e BI, garantindo boas práticas e qualidade de código.</li>
+        <li>Criação de pipelines ETL com SSIS, Talend e Azure Data Factory para integração e transformação de dados.</li>
+        <li>Implementação de pipelines de migração de dados entre diferentes ERPs com foco em qualidade e consistência.</li>
+        <li>Orquestração de workflows no Apache Airflow para otimização de ingestão e processamento.</li>
+        <li>Início da implementação de Lakehouse com Databricks, estruturando dados para analytics e machine learning.</li>
+        <li>Desenvolvimento de queries avançadas em SQL e Oracle para suporte a BI, relatórios e análise de dados.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jun 2020 — Jan 2021 · 8 meses</div>
+      <div class="timeline-role">Engenheiro de Dados</div>
+      <div class="timeline-company">Ok Dados · Goiânia, GO</div>
+      <ul class="timeline-list">
+        <li>Criação de soluções completas de dados — extração, transformação (ETL), modelagem de Data Warehouse e entrega em BI.</li>
+        <li>Projetos para empresas de call center, shoppings e indústrias com soluções escaláveis e de alto desempenho.</li>
+        <li>Implementação com Power BI, Talend, SSIS e TOTVS Smart Analytics.</li>
+        <li>Desenvolvimento de procedures e triggers avançadas para automação e eficiência no processamento.</li>
+        <li>Construção de dashboards interativos em Power BI, Tableau e TOTVS Smart Analytics com insights acionáveis.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jan 2015 — Dez 2020 · 6 anos</div>
+      <div class="timeline-role">Analista de TI Sênior</div>
+      <div class="timeline-company">Grupo Disbral · Aparecida de Goiânia, GO</div>
+      <ul class="timeline-list">
+        <li>Estruturação e implementação do Data Warehouse e soluções de BI da empresa do zero.</li>
+        <li>Processos ETL com SSIS e modelagem dimensional com Star Schema e Snowflake.</li>
+        <li>Desenvolvimento de rotinas, funções e melhorias em ADVPL no ERP Microsiga Protheus.</li>
+        <li>Implementação de customizações e manutenção de rotinas do Protheus.</li>
+        <li>Criação de dashboards estratégicos em Power BI para análise e tomada de decisão.</li>
+        <li>Automação de atualização do Data Warehouse com agendamentos e pacotes automáticos.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades" class="section">
+  <div class="section-label">Skills</div>
+  <h2>Stack <span>tecnológico</span></h2>
+  <p class="section-desc">Ferramentas e tecnologias que utilizo no dia a dia para entregar soluções de dados de ponta.</p>
+
+  <div class="skills-layout fade-in">
+
+    <div class="skill-group">
+      <h3>Linguagens & Banco</h3>
+      <div class="skill-pills">
+        <span class="pill">SQL Server</span>
+        <span class="pill">T-SQL Avançado</span>
+        <span class="pill">Procedures</span>
+        <span class="pill">Triggers</span>
+        <span class="pill">Cursors</span>
+        <span class="pill">Oracle SQL</span>
+        <span class="pill">PL/SQL</span>
+        <span class="pill">ADVPL</span>
+        <span class="pill">Python</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Python & Automação</h3>
+      <div class="skill-pills">
+        <span class="pill">Python Web</span>
+        <span class="pill">Python Desktop</span>
+        <span class="pill">RPA</span>
+        <span class="pill">Scripts de Automação</span>
+        <span class="pill">Integração de Sistemas</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>ETL & Integração</h3>
+      <div class="skill-pills">
+        <span class="pill">SSIS</span>
+        <span class="pill">Talend</span>
+        <span class="pill">Azure Data Factory</span>
+        <span class="pill">Apache Airflow</span>
+        <span class="pill">Databricks</span>
+        <span class="pill">Python ETL</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>BI & Visualização</h3>
+      <div class="skill-pills">
+        <span class="pill">Power BI</span>
+        <span class="pill">Tableau</span>
+        <span class="pill">TOTVS Smart Analytics</span>
+        <span class="pill">DAX</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>ERP & Sistemas</h3>
+      <div class="skill-pills">
+        <span class="pill">Microsiga Protheus</span>
+        <span class="pill">TOTVS</span>
+        <span class="pill">ADVPL</span>
+        <span class="pill">Migração ERP</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Arquitetura de Dados</h3>
+      <div class="skill-pills">
+        <span class="pill">Data Warehouse</span>
+        <span class="pill">Data Lakehouse</span>
+        <span class="pill">Star Schema</span>
+        <span class="pill">Snowflake Schema</span>
+        <span class="pill">Data Lake</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Cloud & Infra</h3>
+      <div class="skill-pills">
+        <span class="pill">Azure</span>
+        <span class="pill">Linux Server</span>
+        <span class="pill">Windows Server</span>
+        <span class="pill">Git</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="section">
+  <div class="section-label">Contato</div>
+  <h2>Vamos <span>conversar?</span></h2>
+  <p class="section-desc">
+    Tem um projeto de dados, precisando customizar o Protheus ou quer evoluir o BI da sua empresa?
+    Me chame — atendo como PJ.
+  </p>
+
+  <div class="contato-inner fade-in">
+    <div class="contato-info">
+      <h3>Fale comigo</h3>
+      <p>Atendo empresas de todo o Brasil de forma remota. Respondo em até 24h úteis.</p>
+      <div class="contact-items">
+        <a href="mailto:natan.fh@gmail.com" class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <span>E-mail</span>
+            <strong>natan.fh@gmail.com</strong>
+          </div>
+        </a>
+        <a href="https://wa.me/5562993775851" class="contact-item" target="_blank">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-text">
+            <span>WhatsApp</span>
+            <strong>(62) 99377-5851</strong>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/natan-costa-b1487b89/" class="contact-item" target="_blank">
+          <div class="contact-item-icon">💼</div>
+          <div class="contact-item-text">
+            <span>LinkedIn</span>
+            <strong>/in/natan-costa-b1487b89</strong>
+          </div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <span>Localização</span>
+            <strong>Aparecida de Goiânia, GO · Remoto</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contato-form">
+        <div class="form-row">
+          <div class="field">
+            <label>Seu nome</label>
+            <input type="text" placeholder="João Silva"/>
+          </div>
+          <div class="field">
+            <label>Empresa</label>
+            <input type="text" placeholder="Empresa Ltda."/>
+          </div>
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input type="email" placeholder="joao@empresa.com.br"/>
+        </div>
+        <div class="field">
+          <label>Tipo de projeto</label>
+          <select>
+            <option value="">Selecione...</option>
+            <option>Engenharia de Dados / ETL</option>
+            <option>Data Warehouse</option>
+            <option>Power BI / Dashboards</option>
+            <option>Análise e Customização Protheus</option>
+            <option>Migração de Dados / ERP</option>
+            <option>Arquitetura Cloud / Lakehouse</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Mensagem</label>
+          <textarea placeholder="Conte um pouco sobre o projeto ou desafio da sua empresa..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleSubmit(event)">
+          → Enviar mensagem
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>NSC Tecnologia</span> · Natan de Souza Costa Tecnologia em Dados · CNPJ <span>63.700.216/0001-80</span></p>
+  <p>Aparecida de Goiânia, GO · Atendimento <span>remoto</span> em todo o Brasil</p>
+</footer>
+
+<script>
+// ── CANVAS BACKGROUND ──
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const DOTS = 80;
+const dots = Array.from({length: DOTS}, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  vx: (Math.random() - 0.5) * 0.4,
+  vy: (Math.random() - 0.5) * 0.4,
+  r: Math.random() * 1.5 + 0.5,
+}));
+
+function drawBg() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  dots.forEach(d => {
+    d.x += d.vx; d.y += d.vy;
+    if (d.x < 0) d.x = canvas.width;
+    if (d.x > canvas.width) d.x = 0;
+    if (d.y < 0) d.y = canvas.height;
+    if (d.y > canvas.height) d.y = 0;
+
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,200,255,0.7)';
+    ctx.fill();
+  });
+
+  for (let i = 0; i < dots.length; i++) {
+    for (let j = i + 1; j < dots.length; j++) {
+      const dx = dots[i].x - dots[j].x;
+      const dy = dots[i].y - dots[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 140) {
+        ctx.beginPath();
+        ctx.moveTo(dots[i].x, dots[i].y);
+        ctx.lineTo(dots[j].x, dots[j].y);
+        ctx.strokeStyle = `rgba(0,200,255,${0.15 * (1 - dist / 140)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.fade-in, .timeline-item').forEach(el => observer.observe(el));
+
+// ── FORM SUBMIT ──
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = '✓ Mensagem enviada!';
+  btn.style.background = 'var(--accent2)';
+  setTimeout(() => {
+    btn.textContent = '→ Enviar mensagem';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
